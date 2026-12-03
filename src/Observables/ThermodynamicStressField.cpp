@@ -88,7 +88,7 @@ void ThermodynamicStressField::calc_field(BaseField *p) {
 		f_field_yy[k] += p->freeEnergyDensity[q] - p->freeEnergy[q] * p->fieldScalar[q] + p->fieldDY[q] * p->freeEnergyDensityGradient_y[q];
 		f_field_xy[k] += p->fieldDX[q] * p->freeEnergyDensityGradient_y[q];
 		f_field_ChemPot[k] += p->freeEnergy[q];
-		f_field_ChemPot_2[k] += p->freeEnergy[q] * p->freeEnergy[q];
+		f_field_ChemPot_2[k] += p->freeEnergy[q] * p->freeEnergy[q] + p->Force_dissipation[q];
 		//value_calc += p->fieldDX[q] * p->freeEnergyDensityGradient_y[q];
 		//if(xx<15 && yy>15)value_calc_sides += p->fieldDX[q] * p->freeEnergyDensityGradient_y[q];
 		//else if(xx>15 && yy<15)value_calc_sides += p->fieldDX[q] * p->freeEnergyDensityGradient_y[q];

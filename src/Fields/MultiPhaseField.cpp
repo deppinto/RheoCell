@@ -58,6 +58,7 @@ void MultiPhaseField::resizing() {
 	Factive_y.resize(subSize);
 	Pressure.resize(subSize);
 	Repulsion.resize(subSize);
+	Force_dissipation.resize(subSize);
 
 	cos_x_table.resize(LsubX);
 	cos_y_table.resize(LsubY);

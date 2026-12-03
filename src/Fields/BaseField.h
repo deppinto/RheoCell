@@ -174,6 +174,7 @@ public:
 	std::vector<number> Factive_y;
 	std::vector<number> Pressure;
         std::vector<number> Repulsion;
+        std::vector<number> Force_dissipation;
 	number total_force_x;
 	number total_force_y;
 	number total_force_repulsion_x;
