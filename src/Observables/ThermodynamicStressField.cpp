@@ -89,6 +89,7 @@ void ThermodynamicStressField::calc_field(BaseField *p) {
 		f_field_xy[k] += p->fieldDX[q] * p->freeEnergyDensityGradient_y[q];
 		f_field_ChemPot[k] += p->freeEnergy[q];
 		f_field_ChemPot_2[k] += p->freeEnergy[q] * p->freeEnergy[q] + p->Force_dissipation[q];
+
 		//value_calc += p->fieldDX[q] * p->freeEnergyDensityGradient_y[q];
 		//if(xx<15 && yy>15)value_calc_sides += p->fieldDX[q] * p->freeEnergyDensityGradient_y[q];
 		//else if(xx>15 && yy<15)value_calc_sides += p->fieldDX[q] * p->freeEnergyDensityGradient_y[q];
@@ -155,6 +156,7 @@ string ThermodynamicStressField::f_field(llint step) {
 			conf << j + 0.5 <<" "<<  i + 0.5  << " " << f_field_coarse_xx[site] << " " << f_field_coarse_yy[site] << " "<< f_field_coarse_xy[site] << " "<< f_field_coarse_ChemPot[site] << " "<< f_field_coarse_ChemPot_2[site] << " ";
 		}
 	}
+
 
 	return conf.str();
 }

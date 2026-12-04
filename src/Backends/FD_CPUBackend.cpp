@@ -162,5 +162,13 @@ void FD_CPUBackend::sim_step() {
 
 void FD_CPUBackend::analyse_step() {
 
+	for(auto p : fields) {
+		for(int q=0; q<p->subSize; q++) { 
+			//int  k  = p->GetSubIndex(q, config_info->box);
+			int k = p->map_sub_to_box[q];
+			interaction->resetSums(k);
+			interaction->updateFieldProperties(p, q, k);
+		}
+	}
 	compute_forces();
 }

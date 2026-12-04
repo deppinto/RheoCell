@@ -409,13 +409,14 @@ for traj in range(start, end):
             continue
 
         #fileoutput=open("/home/diogo/Phase_Field/RheoCell/Work/Analysis/scripts"+str(scripts)+"/Job_"+str(job)+"/order_parameters.txt","r")
-        fileoutput1=open("/home/diogo/Phase_Field/RheoCell/Work/Analysis/Shear/scripts"+str(scripts)+"/Job_"+str(job)+"/order_parameters.txt","r")
+        #fileoutput1=open("/home/diogo/Phase_Field/RheoCell/Work/Analysis/Shear/scripts"+str(scripts)+"/Job_"+str(job)+"/order_parameters.txt","r")
+        fileoutput1=open("/home/diogo/Phase_Field/RheoCell/Work/Analysis/Shear/scripts2/Job_"+str(job)+"/order_parameters.txt","r")
 
         #fileoutput=open("/home/diogo/Phase_Field/RheoCell/Work/Analysis/scripts"+str(scripts)+"/Job_"+str(job)+"/stress_time_avg_new.txt","r")
         #fileoutput=open("/home/diogo/Phase_Field/RheoCell/Work/Analysis/scripts"+str(scripts)+"/Job_"+str(job)+"/stress_time_avg.txt","r")
         #fileoutput=open("/home/diogo/Phase_Field/RheoCell/Work/Analysis/scripts"+str(scripts)+"/Job_"+str(job)+"/stress_time.txt","r")
-        #fileoutput=open("/home/diogo/Phase_Field/RheoCell/Work/Analysis/scripts"+str(scripts)+"/Job_"+str(job)+"/stress_time_avg_all_test.txt","r")
-        fileoutput=open("/home/diogo/Phase_Field/RheoCell/Work/Analysis/Shear/scripts"+str(scripts)+"/Job_"+str(job)+"/stress_time_avg_all_test_few.txt","r")
+        fileoutput=open("/home/diogo/Phase_Field/RheoCell/Work/Analysis/Shear/scripts"+str(scripts)+"/Job_"+str(job)+"/stress_time_avg_all_test.txt","r")
+        #fileoutput=open("/home/diogo/Phase_Field/RheoCell/Work/Analysis/Shear/scripts"+str(scripts)+"/Job_"+str(job)+"/stress_time_avg_all_test_few.txt","r")
 
         #fileoutput=open("/home/diogo/Phase_Field/RheoCell/Work/Analysis/scripts"+str(scripts)+"/Job_"+str(job)+"/theta_shape.txt","r")
         #fileoutput=open("/home/diogo/Phase_Field/RheoCell/Work/Single_runs/save_confs/Running/confs_46/elongation_shape.txt","r")
@@ -1127,8 +1128,8 @@ ax2.yaxis.set_label_coords(1.24, y_pos2)
 #plt.savefig("/home/diogo/Phase_Field/RheoCell/Work/Analysis/Slides/Shear/test_stress_E_ref.png", transparent=True)
 #plt.savefig("/home/diogo/Phase_Field/RheoCell/Work/Analysis/Slides/Shear/test_stress_E_ref.svg", transparent=True)
 
-plt.savefig("/home/diogo/Phase_Field/RheoCell/Work/Analysis/Slides/Shear/new_test_stress_E_force.png", transparent=True)
-plt.savefig("/home/diogo/Phase_Field/RheoCell/Work/Analysis/Slides/Shear/new_test_stress_E_force.svg", transparent=True)
+#plt.savefig("/home/diogo/Phase_Field/RheoCell/Work/Analysis/Slides/Shear/new_test_stress_E_force.png", transparent=True)
+#plt.savefig("/home/diogo/Phase_Field/RheoCell/Work/Analysis/Slides/Shear/new_test_stress_E_force.svg", transparent=True)
 
 
 '''

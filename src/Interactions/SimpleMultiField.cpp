@@ -135,6 +135,7 @@ void SimpleMultiField::begin_energy_computation(std::vector<BaseField *> &fields
 			U += f_interaction(p, q);
                 }
         }
+	std::cout<< "here: "<<U<<std::endl;
 }
 
 
