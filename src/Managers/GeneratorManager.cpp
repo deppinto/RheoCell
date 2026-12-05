@@ -128,7 +128,8 @@ void GeneratorManager::init() {
 }
 
 void GeneratorManager::generate() {
-	if(initial_configuration_type.compare("lattice") == 0)interaction->generate_lattice_configuration(fields, n_rows, n_columns);
+	if(initial_configuration_type.compare("lattice_hex") == 0)interaction->generate_lattice_configuration_hex(fields, n_rows, n_columns);
+	if(initial_configuration_type.compare("lattice_fitBox") == 0)interaction->generate_lattice_configuration_fitBox(fields, n_rows, n_columns);
 	else if(initial_configuration_type.compare("cluster") == 0)interaction->generate_cluster_configuration(fields);
 	else {
 		initial_configuration_type = "random";
