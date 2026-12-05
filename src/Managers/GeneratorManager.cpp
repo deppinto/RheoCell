@@ -64,7 +64,7 @@ void GeneratorManager::load_options() {
 	getInputString(&input, "conf_file", output_conf, 1);
 	getInputString(&input, "initial_configuration_type", initial_configuration_type, 0);
 
-	if(initial_configuration_type.compare("lattice") == 0){
+	if(initial_configuration_type.compare("lattice_hex") == 0 || initial_configuration_type.compare("lattice_fitBox") == 0){
 		getInputInt(&input, "n_rows", &n_rows, 1);
 		getInputInt(&input, "n_columns", &n_columns, 1);
 	}
