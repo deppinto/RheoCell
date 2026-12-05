@@ -84,9 +84,9 @@ void ThermodynamicStressField::calc_field(BaseField *p) {
 		int k = p->map_sub_to_box[q];
 		//std::cout<<"first: "<<k<<" "<<Lx<<" "<<Ly<<std::endl;
 
-		f_field_xx[k] += p->freeEnergyDensity[q] - p->freeEnergy[q] * p->fieldScalar[q] + p->fieldDX[q] * p->freeEnergyDensityGradient_x[q];
-		f_field_yy[k] += p->freeEnergyDensity[q] - p->freeEnergy[q] * p->fieldScalar[q] + p->fieldDY[q] * p->freeEnergyDensityGradient_y[q];
-		f_field_xy[k] += p->fieldDX[q] * p->freeEnergyDensityGradient_y[q];
+		f_field_xx[k] += p->freeEnergyDensity[q] - p->freeEnergy[q] * p->fieldScalar[q] - p->fieldDX[q] * p->freeEnergyDensityGradient_x[q];
+		f_field_yy[k] += p->freeEnergyDensity[q] - p->freeEnergy[q] * p->fieldScalar[q] - p->fieldDY[q] * p->freeEnergyDensityGradient_y[q];
+		f_field_xy[k] += (-1) * p->fieldDX[q] * p->freeEnergyDensityGradient_y[q];
 		f_field_ChemPot[k] += p->freeEnergy[q];
 		f_field_ChemPot_2[k] += p->freeEnergy[q] * p->freeEnergy[q] + p->Force_dissipation[q];
 

@@ -618,11 +618,11 @@ number WetModel::f_interaction(BaseField *p, int q) {
 	p->freeEnergyDensityGradient_y[q] = 2 * gamma * lambda * p->fieldDY[q];
 
 	
-	p->sigma_xx[q] = ((4.0 * gamma / lambda) * p->fieldScalar[q] * p->fieldScalar[q] * (1.0 - p->fieldScalar[q]) * (1.0 - p->fieldScalar[q])) + gamma * lambda * (p->fieldDX[q] * p->fieldDX[q] - p->fieldDY[q] * p->fieldDY[q]) + p->fieldScalar[q] * p->fieldScalar[q] * (-2.0 * (mu / a0) * (1.0 - p->area / a0)) + (beta * (p->perimeter - p0)) * ((sqrt(p->fieldDX[q] * p->fieldDX[q] + p->fieldDY[q] * p->fieldDY[q] + eps * eps) - eps) - p->fieldDX[q] * p->fieldDX[q]/(sqrt(p->fieldDX[q] * p->fieldDX[q] + p->fieldDY[q] * p->fieldDY[q] + eps * eps)));
+	p->sigma_xx[q] = ((4.0 * gamma / lambda) * p->fieldScalar[q] * p->fieldScalar[q] * (1.0 - p->fieldScalar[q]) * (1.0 - p->fieldScalar[q])) + gamma * lambda * (p->fieldDY[q] * p->fieldDY[q] - p->fieldDX[q] * p->fieldDX[q]) + p->fieldScalar[q] * p->fieldScalar[q] * (-2.0 * (mu / a0) * (1.0 - p->area / a0)) + (beta * (p->perimeter - p0)) * ((sqrt(p->fieldDX[q] * p->fieldDX[q] + p->fieldDY[q] * p->fieldDY[q] + eps * eps) - eps) - p->fieldDX[q] * p->fieldDX[q]/(sqrt(p->fieldDX[q] * p->fieldDX[q] + p->fieldDY[q] * p->fieldDY[q] + eps * eps)));
 
-	p->sigma_yy[q] = ((4.0 * gamma / lambda) * p->fieldScalar[q] * p->fieldScalar[q] * (1.0 - p->fieldScalar[q]) * (1.0 - p->fieldScalar[q])) + gamma * lambda * (p->fieldDY[q] * p->fieldDY[q] - p->fieldDX[q] * p->fieldDX[q]) + p->fieldScalar[q] * p->fieldScalar[q] * (-2.0 * (mu / a0) * (1.0 - p->area / a0)) + (beta * (p->perimeter - p0)) * ((sqrt(p->fieldDX[q] * p->fieldDX[q] + p->fieldDY[q] * p->fieldDY[q] + eps * eps) - eps) - p->fieldDY[q] * p->fieldDY[q]/(sqrt(p->fieldDX[q] * p->fieldDX[q] + p->fieldDY[q] * p->fieldDY[q] + eps * eps)));
+	p->sigma_yy[q] = ((4.0 * gamma / lambda) * p->fieldScalar[q] * p->fieldScalar[q] * (1.0 - p->fieldScalar[q]) * (1.0 - p->fieldScalar[q])) + gamma * lambda * (p->fieldDX[q] * p->fieldDX[q] - p->fieldDY[q] * p->fieldDY[q]) + p->fieldScalar[q] * p->fieldScalar[q] * (-2.0 * (mu / a0) * (1.0 - p->area / a0)) + (beta * (p->perimeter - p0)) * ((sqrt(p->fieldDX[q] * p->fieldDX[q] + p->fieldDY[q] * p->fieldDY[q] + eps * eps) - eps) - p->fieldDY[q] * p->fieldDY[q]/(sqrt(p->fieldDX[q] * p->fieldDX[q] + p->fieldDY[q] * p->fieldDY[q] + eps * eps)));
 
-	p->sigma_xy[q] = 2.0 * gamma * lambda * p->fieldDX[q] * p->fieldDY[q] - (beta * (p->perimeter - p0)) * (p->fieldDX[q] * p->fieldDY[q]/(sqrt(p->fieldDX[q] * p->fieldDX[q] + p->fieldDY[q] * p->fieldDY[q] + eps * eps)));
+	p->sigma_xy[q] = (-2.0) * gamma * lambda * p->fieldDX[q] * p->fieldDY[q] - (beta * (p->perimeter - p0)) * (p->fieldDX[q] * p->fieldDY[q]/(sqrt(p->fieldDX[q] * p->fieldDX[q] + p->fieldDY[q] * p->fieldDY[q] + eps * eps)));
 
 	p->rep_ai[q] = p->fieldScalar[q] * p->fieldScalar[q];
 	p->rep_product[q] = p->fieldScalar[q] * p->fieldScalar[q] * (phi2[k] - p->fieldScalar[q] * p->fieldScalar[q]);
@@ -645,8 +645,8 @@ void WetModel::calc_internal_forces(BaseField *p, int q) {
 	//number f_passive_y = (-1) * 0.5 * ( p->freeEnergy[p->neighbors_sub[7+q*9]] - p->freeEnergy[p->neighbors_sub[1+q*9]] );
 	//number f_passive_x = (-1) * 0.5 * ( p->freeEnergy[p->neighbors_sub[5+q*9]] - p->freeEnergy[p->neighbors_sub[3+q*9]] ) * p->fieldScalar[q];
 	//number f_passive_y = (-1) * 0.5 * ( p->freeEnergy[p->neighbors_sub[7+q*9]] - p->freeEnergy[p->neighbors_sub[1+q*9]] ) * p->fieldScalar[q];
-	number f_passive_x = p->freeEnergy[q]*p->fieldDX[q];
-	number f_passive_y = p->freeEnergy[q]*p->fieldDY[q];
+	//number f_passive_x = p->freeEnergy[q]*p->fieldDX[q];
+	//number f_passive_y = p->freeEnergy[q]*p->fieldDY[q];
 	//number f_passive_x = grad_free_energy_x[k] * p->fieldScalar[q];
 	//number f_passive_y = grad_free_energy_y[k] * p->fieldScalar[q];
 	//number f_passive_x = 0.;
@@ -656,7 +656,7 @@ void WetModel::calc_internal_forces(BaseField *p, int q) {
 	//number f_passive_y = -0.5 *( (p->freeEnergyDensity[p->neighbors_sub[7+q*9]] - p->freeEnergy[p->neighbors_sub[7+q*9]] * p->fieldScalar[p->neighbors_sub[7+q*9]] + p->fieldDY[p->neighbors_sub[7+q*9]] * p->freeEnergyDensityGradient_y[p->neighbors_sub[7+q*9]]) - (p->freeEnergyDensity[p->neighbors_sub[1+q*9]] - p->freeEnergy[p->neighbors_sub[1+q*9]] * p->fieldScalar[p->neighbors_sub[1+q*9]] + p->fieldDY[p->neighbors_sub[1+q*9]] * p->freeEnergyDensityGradient_y[p->neighbors_sub[1+q*9]]) ) - 0.5 * ((p->fieldDY[p->neighbors_sub[5+q*9]] * p->freeEnergyDensityGradient_x[p->neighbors_sub[5+q*9]])  -  (p->fieldDY[p->neighbors_sub[3+q*9]] * p->freeEnergyDensityGradient_x[p->neighbors_sub[3+q*9]]));
 	
 
-	/*number f_passive_x = 
+	number f_passive_x = 
 		0.5 * (p->sigma_xx[p->neighbors_sub[5 + q*9]]
 		- p->sigma_xx[p->neighbors_sub[3 + q*9]])
 		+ 0.5 * (p->sigma_xy[p->neighbors_sub[7 + q*9]]
@@ -669,7 +669,7 @@ void WetModel::calc_internal_forces(BaseField *p, int q) {
 		+ 0.5 * (p->sigma_yy[p->neighbors_sub[7 + q*9]]
 		- p->sigma_yy[p->neighbors_sub[1 + q*9]])
 		+ (kappa/lambda) * ( (0.5 * (p->rep_product[p->neighbors_sub[7 + q*9]] - p->rep_product[p->neighbors_sub[1 + q*9]])) + (phi2[k] * (2.0 * p->fieldScalar[q] * p->fieldDY[q])) - (p->fieldScalar[q]*p->fieldScalar[q]) * sum_grad_ai_y[k]);
-*/
+
 
 	p->Fpassive_x[q] = f_passive_x * passive_alpha;
 	p->Fpassive_y[q] = f_passive_y * passive_alpha;
